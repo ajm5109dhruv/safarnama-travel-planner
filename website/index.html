@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafarNama — Travel Itinerary Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-icon">🧭</span>
+        <span class="logo-dark">Safar</span><span class="logo-teal">Nama</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-item active" data-page="home" onclick="showPage('home')">🏠 Home</a>
+        <a href="#" class="nav-item" data-page="explore" onclick="showPage('explore')">🗺️ Explore Trips</a>
+        <a href="#" class="nav-item" data-page="planner" onclick="showPage('planner')">
+          🗓️ My Planner <span class="badge-count" id="planCount">2</span>
+        </a>
+        <a href="#" class="nav-item" data-page="reviews" onclick="showPage('reviews')">⭐ Reviews & Feedback</a>
+        <a href="#" class="nav-item" data-page="register" onclick="showPage('register')">📝 Register</a>
+        <a href="#" class="nav-item btn-login-nav" data-page="login" onclick="showPage('login')">🔐 Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+  <main id="page-home" class="page active">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>
+            Make Every Journey<br>
+            <span class="highlight-text">Memorable &amp; Organized.</span>
+          </h1>
+          <p>Plan your day-by-day travel schedule, explore curated packages across India, and calculate your total trip budget in Rupees (₹) effortlessly.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="showPage('planner')">➕ Start Planning Now</button>
+            <button class="btn btn-glass" onclick="showPage('explore')">🧭 Explore Packages</button>
+          </div>
+        </div>
+
+        <!-- 3 FLOATING STEP CARDS -->
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon" style="background: #ffe4e6;">📍</div>
+            <div>
+              <h4>1. Pick Destination</h4>
+              <p>Choose from royal forts, snowy peaks, or sunny beaches in India.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon" style="background: #e0f2fe;">🗓️</div>
+            <div>
+              <h4>2. Plan Day-by-Day</h4>
+              <p>Organize sightseeing and activities for every single day of your trip.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon" style="background: #fef3c7;">💰</div>
+            <div>
+              <h4>3. Track Live Budget</h4>
+              <p>See your total estimated trip cost update automatically in ₹.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP PICKS SECTION -->
+    <section class="container section">
+      <div class="section-header-left">
+        <span class="eyebrow">TOP PICKS</span>
+        <h2>Featured Indian Destinations</h2>
+      </div>
+      <div class="cards-grid" id="homeFeaturedGrid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: EXPLORE TRIPS ==================== -->
+  <section id="page-explore" class="page">
+    <div class="container section">
+      <div class="section-header">
+        <span class="eyebrow">DISCOVER INDIA</span>
+        <h2>Explore Curated Packages</h2>
+        <p>Filter destinations by your travel vibe and estimated budget</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTrips('All', this)">All Destinations</button>
+        <button class="filter-btn" onclick="filterTrips('Mountains', this)">Mountains</button>
+        <button class="filter-btn" onclick="filterTrips('Beaches', this)">Beaches</button>
+        <button class="filter-btn" onclick="filterTrips('Heritage', this)">Heritage &amp; Culture</button>
+        <button class="filter-btn" onclick="filterTrips('Spiritual', this)">Spiritual</button>
+      </div>
+
+      <div class="cards-grid" id="exploreGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: MY PLANNER ==================== -->
+  <section id="page-planner" class="page">
+    <div class="container section">
+      <div class="planner-header">
+        <div>
+          <span class="eyebrow">TRIP WORKSPACE</span>
+          <h2>My Travel Itinerary</h2>
+          <p>Organize your daily activities and track your total trip budget</p>
+        </div>
+        <div class="budget-card">
+          <span>Estimated Total Budget</span>
+          <h3 id="totalBudget">₹0</h3>
+        </div>
+      </div>
+
+      <div class="planner-layout">
+        <div class="form-box">
+          <h3>Add New Activity</h3>
+          <form onsubmit="addActivity(event)">
+            <div class="form-group">
+              <label>Destination / City</label>
+              <input type="text" id="planCity" placeholder="e.g. Manali, Himachal" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Day Number</label>
+                <input type="number" id="planDay" min="1" max="30" value="1" required>
+              </div>
+              <div class="form-group">
+                <label>Estimated Cost (₹)</label>
+                <input type="number" id="planCost" min="0" placeholder="e.g. 2500" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Activity Details</label>
+              <input type="text" id="planActivity" placeholder="e.g. Solang Valley Sightseeing" required>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">+ Add to Itinerary</button>
+          </form>
+        </div>
+
+        <div class="itinerary-box">
+          <div class="itinerary-top">
+            <h3>Scheduled Days</h3>
+            <button class="btn-clear" onclick="clearItinerary()">Clear All</button>
+          </div>
+          <div id="itineraryList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: REVIEWS & FEEDBACK ==================== -->
+  <section id="page-reviews" class="page">
+    <div class="container section">
+      <div class="section-header">
+        <span class="eyebrow">COMMUNITY STORIES</span>
+        <h2>Traveler Reviews &amp; Feedback</h2>
+        <p>Read real experiences from fellow travelers or share your own feedback</p>
+      </div>
+
+      <div class="rating-banner">
+        <div class="rating-score">
+          <h3 id="avgRating">4.7 / 5</h3>
+          <p>⭐⭐⭐⭐⭐ Based on <span id="totalReviewsCount">3</span> verified reviews</p>
+        </div>
+        <div class="rating-note">
+          <p>Your feedback helps us improve destinations, budget estimates, and planning tools for everyone.</p>
+        </div>
+      </div>
+
+      <div class="planner-layout">
+        <div class="form-box">
+          <h3>Share Your Experience</h3>
+          <form onsubmit="submitReview(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="revName" placeholder="e.g. Aarav Verma" required>
+            </div>
+            <div class="form-group">
+              <label>Destination Visited</label>
+              <input type="text" id="revDestination" placeholder="e.g. Jaipur, Rajasthan" required>
+            </div>
+            <div class="form-group">
+              <label>Select Rating</label>
+              <div class="star-selector">
+                <button type="button" class="star-btn active" onclick="setRating(1)">1 ★</button>
+                <button type="button" class="star-btn active" onclick="setRating(2)">2 ★</button>
+                <button type="button" class="star-btn active" onclick="setRating(3)">3 ★</button>
+                <button type="button" class="star-btn active" onclick="setRating(4)">4 ★</button>
+                <button type="button" class="star-btn active" onclick="setRating(5)">5 ★</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Your Review / Feedback</label>
+              <textarea id="revComment" rows="4" placeholder="Tell us about your trip planning experience..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Submit Review</button>
+          </form>
+        </div>
+
+        <div class="itinerary-box">
+          <div class="itinerary-top">
+            <h3>Recent Traveler Feedback</h3>
+          </div>
+          <div id="reviewsFeed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: REGISTRATION PAGE ==================== -->
+  <section id="page-register" class="page">
+    <div class="container auth-container">
+      <div class="auth-card">
+        <h2>Create Your Account</h2>
+        <p class="auth-sub">Join SafarNama to save and manage your travel itineraries</p>
+        <form onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPass" placeholder="Create a password" required>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="regConfirmPass" placeholder="Re-enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: LOGIN PAGE ==================== -->
+  <section id="page-login" class="page">
+    <div class="container auth-container">
+      <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to access your SafarNama travel plans</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="traveler@safarnama.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Sign In</button>
+        </form>
+        <p class="auth-switch">New to SafarNama? <a href="#" onclick="showPage('register')">Create an Account</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST POPUP -->
+  <div id="toast" class="toast">Notification message</div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 SafarNama Travel Planner. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
